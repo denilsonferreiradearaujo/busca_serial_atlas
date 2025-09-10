@@ -1,4 +1,4 @@
 #!/bin/bash
-# instala navegadores Playwright
-python -m playwright install
+# instala o Chromium do Playwright
 python -m playwright install chromium
+
