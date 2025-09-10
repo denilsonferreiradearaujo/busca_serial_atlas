@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta Atlas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+    }
+
+    /* Header */
+    header {
+      background-color: #f2f2f2;
+      color: #d60000;
+      padding: 15px;
+      text-align:start;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding-left: 1.5em;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    aside {
+      width: 220px;
+      background-color: #f2f2f2; /* igual ao header */
+      padding: 20px;
+      box-sizing: border-box;
+      min-height: 100vh;
+    }
+
+    aside img {
+      width: 200px;
+      height: 120px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 20px auto;
+    }
+
+    aside a {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #d60000;
+      font-weight: bold;
+      border: 1px solid #d60000;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    aside a:hover {
+      background-color: #d60000;
+      color: white;
+    }
+
+    /* Conteúdo principal */
+    main {
+      flex: 1;
+      padding: 30px;
+      background: url('/static/claro-bg.png') no-repeat center center;
+      background-size: 300px;
+      background-attachment: fixed;
+      background-blend-mode: lighten;
+
+      max-width: 100%;        /* ✅ limita largura ao tamanho da tela */
+      box-sizing: border-box; /* ✅ inclui padding na largura */
+      overflow-x: hidden;     /* ✅ impede tabela “quebrar” layout */
+    }
+
+    form {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form input {
+      padding: 8px;
+      width: 300px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      padding: 8px 15px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      background-color: #d60000;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form button:hover {
+      background-color: #a50000;
+    }
+
+    /* Resultado da consulta */
+    /* Resultado da consulta */
+    .resultado {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      overflow-x: auto; /* ✅ habilita barra de rolagem horizontal */
+      max-width: 100%; /* ✅ limita ao tamanho da tela */
+    }
+
+    .resultado h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .resultado table {
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+      min-width: 800px; /* ✅ garante espaço mínimo para não ficar espremida */
+    }
+
+    .resultado th, .resultado td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      white-space: nowrap; /* ✅ impede quebra esquisita nas colunas */
+    }
+
+    .resultado th {
+      background-color: #f7f7f7;
+      color: #444;
+      font-weight: bold;
+    }
+
+    .resultado tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Bem-vindo
+  </header>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside>
+      <!-- Logo Claro -->
+      <img src="/static/logo_3.png" alt="Logo Claro">
+
+      <!-- Link para pesquisa -->
+      <!-- <a href="/">Consultar Serial</a> -->
+    </aside>
+
+    <!-- Conteúdo -->
+    <main>
+      
+      <h2 style="text-align:center; color:#d60000;">Consultar Equipamento</h2>
+      <form method="post">
+        <input type="text" name="serial" placeholder="Digite o número de série">
+        <button type="submit">Consultar</button>
+      </form>
+
+      {% if resultado %}
+        <div class="resultado">
+          <h3>Resultado:</h3>
+          {{ resultado | safe }}
+        </div>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>
