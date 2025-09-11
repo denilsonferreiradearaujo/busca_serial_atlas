@@ -2,7 +2,7 @@ services:
   - type: web
     name: busca-serial-atlas
     env: python
-    buildCommand: |
-      pip install -r requirements.txt
-      playwright install --with-deps chromium
-    startCommand: python app.py
+    buildCommand: pip install -r requirements.txt
+    startCommand: |
+      playwright install --with-deps chromium && python app.py
+    plan: free
